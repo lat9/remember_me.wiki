@@ -1,6 +1,7 @@
 Starting with v2.1.0 of "Remember Me", template-override files are no longer distributed. Instead, refer to this Wiki article for the hand-edits required.
 
-## `includes/templates/YOUR_TEMPLATE/templates/tpl_login_default.php`
+## 'Base' Zen Cart Template Edits
+### `includes/templates/YOUR_TEMPLATE/templates/tpl_login_default.php`
 There are two (2) additions required to this template for the "Remember Me" functionality; using the Zen Cart 2.0.1 `template_default` version of the file as the change-basis.
 
 First, find this section:
@@ -86,7 +87,7 @@ echo (isset($remember_me) && is_object($remember_me)) ? $remember_me->create_che
         </fieldset>
 ```
 
-## `includes/templates/YOUR_TEMPLATE/templates/tpl_modules_create_account.php`
+### `includes/templates/YOUR_TEMPLATE/templates/tpl_modules_create_account.php`
 There is one (1) addition required to this template for the "Remember Me" functionality; using the Zen Cart 2.0.1 `template_default` version of the file as the change-basis.
 
 Find this section:
@@ -149,8 +150,11 @@ echo (isset($remember_me) && is_object($remember_me)) ? $remember_me->create_che
 </fieldset>
 ```
 
-## `includes/templates/YOUR_TEMPLATE/templates/tpl_login_guest.php`
-If your site also uses the [One Page Checkout](https://www.zen-cart.com/downloads.php?do=file&id=2095) plugin, you'll also need to add the "Remember Me" block to this template; using OPC's v2.4.1 `template_default` version of the file as the change-basis.
+## One-Page Checkout Template Edits
+If your site also uses the [One Page Checkout](https://www.zen-cart.com/downloads.php?do=file&id=2095) plugin, you'll also need to add the "Remember Me" block to these template files, too.
+
+### `includes/templates/YOUR_TEMPLATE/templates/tpl_login_guest.php`
+Using OPC's v2.4.1 `template_default` version of the file as the change-basis.
 
 Find this section:
 ```php
@@ -202,8 +206,8 @@ echo (isset($remember_me) && is_object($remember_me)) ? $remember_me->create_che
         <div class="buttonRow"><?php echo zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT); ?></div>
 ```
 
-## `/includes/templates/YOUR_TEMPLATE/templates/tpl_checkout_success_guest.php`
-If your site also uses the [One Page Checkout](https://www.zen-cart.com/downloads.php?do=file&id=2095) plugin, you'll also need to add the "Remember Me" block to this template; using OPC's `template_default` version of the file as the change-basis.
+### `/includes/templates/YOUR_TEMPLATE/templates/tpl_checkout_success_guest.php`
+Using OPC's `template_default` version of the file as the change-basis.
 
 Find this section:
 ```php
