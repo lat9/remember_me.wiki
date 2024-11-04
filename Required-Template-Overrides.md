@@ -86,7 +86,6 @@ echo (isset($remember_me) && is_object($remember_me)) ? $remember_me->create_che
         </fieldset>
 ```
 
-
 ## `includes/templates/YOUR_TEMPLATE/templates/tpl_modules_create_account.php`
 There is one (1) addition required to this template for the "Remember Me" functionality; using the Zen Cart 2.0.1 `template_default` version of the file as the change-basis.
 
@@ -201,4 +200,71 @@ echo (isset($remember_me) && is_object($remember_me)) ? $remember_me->create_che
 ?>
         <div class="buttonRow" id="opc-pwf"><?php echo '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '">' . TEXT_PASSWORD_FORGOTTEN . '</a>'; ?></div>
         <div class="buttonRow"><?php echo zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT); ?></div>
+```
+
+## `/includes/templates/YOUR_TEMPLATE/templates/tpl_checkout_success_guest.php`
+If your site also uses the [One Page Checkout](https://www.zen-cart.com/downloads.php?do=file&id=2095) plugin, you'll also need to add the "Remember Me" block to this template; using OPC's `template_default` version of the file as the change-basis.
+
+Find this section:
+```php
+<?php
+if ($offer_account_creation) {
+?>
+    <div id="checkoutSuccessGuestPassword">
+        <hr />
+        <p><?php echo TEXT_GUEST_ADD_PWD_TO_CREATE_ACCT; ?></p>
+        
+        <?php echo zen_draw_form('guest-pwd', zen_href_link(FILENAME_CHECKOUT_SUCCESS, 'action=create_account', 'SSL'), 'post'); ?>
+            <label class="inputLabel" for="password-new"><?php echo ENTRY_PASSWORD; ?></label>
+            <?php echo zen_draw_password_field('password', '', 'id="password-new" autocomplete="off" placeholder="' . ENTRY_PASSWORD_TEXT . '"'); ?>
+
+            <label class="inputLabel" for="password-confirm"><?php echo ENTRY_PASSWORD_CONFIRMATION; ?></label>
+            <?php echo zen_draw_password_field('confirmation', '', 'id="password-confirm" autocomplete="off" placeholder="' . ENTRY_PASSWORD_CONFIRMATION_TEXT . '"'); ?>
+            
+            <h3><?php echo ENTRY_EMAIL_PREFERENCE; ?></h3>
+<?php
+    if (ACCOUNT_NEWSLETTER_STATUS != 0) {
+?>
+            <div class="custom-control custom-checkbox">
+                <?php echo zen_draw_checkbox_field('newsletter', '1', false, 'id="newsletter-checkbox"'); ?>
+                <label class="custom-control-label checkboxLabel" for="newsletter-checkbox"> <?php echo ENTRY_NEWSLETTER; ?></label>
+            </div>
+            <?php echo(zen_not_null(ENTRY_NEWSLETTER_TEXT) ? '<span class="alert">' . ENTRY_NEWSLETTER_TEXT . '</span>': ''); ?>
+<?php 
+    } 
+?>
+```
+
+... and add the commented block:
+```php
+<?php
+if ($offer_account_creation) {
+?>
+    <div id="checkoutSuccessGuestPassword">
+        <hr />
+        <p><?php echo TEXT_GUEST_ADD_PWD_TO_CREATE_ACCT; ?></p>
+        
+        <?php echo zen_draw_form('guest-pwd', zen_href_link(FILENAME_CHECKOUT_SUCCESS, 'action=create_account', 'SSL'), 'post'); ?>
+            <label class="inputLabel" for="password-new"><?php echo ENTRY_PASSWORD; ?></label>
+            <?php echo zen_draw_password_field('password', '', 'id="password-new" autocomplete="off" placeholder="' . ENTRY_PASSWORD_TEXT . '"'); ?>
+
+            <label class="inputLabel" for="password-confirm"><?php echo ENTRY_PASSWORD_CONFIRMATION; ?></label>
+            <?php echo zen_draw_password_field('confirmation', '', 'id="password-confirm" autocomplete="off" placeholder="' . ENTRY_PASSWORD_CONFIRMATION_TEXT . '"'); ?>
+<?php
+//-bof-remember_me-lat9 *** 1 of 1 ***
+echo (isset($remember_me) && is_object($remember_me)) ? $remember_me->create_checkbox() : '';
+//-bof-remember_me-lat9 *** 1 of 1 ***
+?>            
+            <h3><?php echo ENTRY_EMAIL_PREFERENCE; ?></h3>
+<?php
+    if (ACCOUNT_NEWSLETTER_STATUS != 0) {
+?>
+            <div class="custom-control custom-checkbox">
+                <?php echo zen_draw_checkbox_field('newsletter', '1', false, 'id="newsletter-checkbox"'); ?>
+                <label class="custom-control-label checkboxLabel" for="newsletter-checkbox"> <?php echo ENTRY_NEWSLETTER; ?></label>
+            </div>
+            <?php echo(zen_not_null(ENTRY_NEWSLETTER_TEXT) ? '<span class="alert">' . ENTRY_NEWSLETTER_TEXT . '</span>': ''); ?>
+<?php 
+    } 
+?>
 ```
